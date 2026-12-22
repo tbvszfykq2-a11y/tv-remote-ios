@@ -71,8 +71,9 @@ enum TokenStore {
         return String(data: data, encoding: .utf8)
     }
 
-    static func set(_ token: String, for host: String) {
-        let data = Data(token.utf8)
+    static func set(_ value: String, for host: String) {
+        let data = Data(value.utf8)
+        // `token(for:)` would otherwise be shadowed by the `token` parameter.
         if token(for: host) != nil {
             SecItemUpdate(query(host) as CFDictionary,
                           [kSecValueData as String: data] as CFDictionary)
