@@ -1,0 +1,60 @@
+name: TVRemote
+options:
+  bundleIdPrefix: com.hermes
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+
+targets:
+  TVRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/TVRemote
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: TV Remote
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIUserInterfaceStyle: Dark
+        # The TV is plain HTTP on :8001 (discovery) and a self-signed TLS
+        # WebSocket on :8002. ATS cannot express that, so allow it all and pin
+        # the certificate in code instead.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # Required: iOS 14+ prompts before the LAN sweep.
+        NSLocalNetworkUsageDescription: TV Remote scans your Wi-Fi to find the Samsung TV.
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hermes.tvremote
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+# Declare the scheme explicitly; do not rely on auto-generation.
+schemes:
+  TVRemote:
+    build:
+      targets:
+        TVRemote: all
+    run:
+      config: Release
+    archive:
+      config: Release
